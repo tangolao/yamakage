@@ -17,7 +17,7 @@ Promise.race([Promise.allSettled(fonts.map(f => document.fonts.load(...f))).then
 
 function start() {
   /* hero */
-  const walk = torii($("#path"));
+  const walk = walkway($("#path"));
   const cols = desk ? 250 : 130;
   const word = slat($("#markC"), { bg: C.ai, fill: C.paper }, [{ paint: Art.word("YAMAKAGE", cols), cols, rows: 90, rect: pc(0, 0, 100, 100), inv: 1, bgA: 0, p: REDUCED ? 1 : 0 }]);
 

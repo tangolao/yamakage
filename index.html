@@ -1,274 +1,735 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Yamakage 山影 | Mountain ryokan investment</title>
-<meta name="description" content="A private hot-spring ryokan at the foot of Mt. Fuji, opened to a small circle of owners.">
-<meta name="theme-color" content="#0d1829">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23d63d24'/%3E%3Cpath d='M5 9h22M8 14h16M11 9v17M21 9v17' stroke='%23eef3f5' stroke-width='3'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Shippori+Mincho:wght@600&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.15/dist/lenis.css">
-<style>
-:root{
-  --ai:#0d1829;      /* night indigo: page, bars on red */
-  --shu:#d63d24;     /* torii vermilion: the stage */
-  --yuki:#dbe5e8;    /* snow: section 3 stage */
-  --paper:#eef3f5;   /* text on dark */
-  --sumi:#132033;    /* text on snow */
-  --mincho:"Shippori Mincho","Hiragino Mincho ProN",serif;
-  --label:"Zen Kaku Gothic New","Hiragino Sans",sans-serif;
-  --wide:"Dela Gothic One","Hiragino Sans",sans-serif;
-  --u:min(100vw/1440,100vh/900);
-}
-*{box-sizing:border-box;margin:0}
-html{background:var(--ai)}
-body{color:var(--paper);font-family:var(--label);font-weight:500;overflow-x:clip;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}
-a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offset:5px;border-radius:3px}
-canvas{display:block}
-.lbl{font-weight:700;letter-spacing:.04em}
-.slat{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.tate{writing-mode:vertical-rl;font-family:var(--mincho);font-weight:600;letter-spacing:.16em;white-space:nowrap}
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Yamakage 山影 | Mountain ryokan investment</title>
+    <meta
+      name="description"
+      content="A private hot-spring ryokan at the foot of Mt. Fuji, opened to a small circle of owners."
+    />
+    <meta name="theme-color" content="#0d1829" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23d63d24'/%3E%3Cpath d='M5 9h22M8 14h16M11 9v17M21 9v17' stroke='%23eef3f5' stroke-width='3'/%3E%3C/svg%3E"
+    />
+    <link rel="preload" as="image" href="js/images/path.webp" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Shippori+Mincho:wght@600&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/lenis@1.3.15/dist/lenis.css"
+    />
+    <style>
+      :root {
+        --ai: #0d1829; /* night indigo: page, bars on red */
+        --shu: #d63d24; /* torii vermilion: the stage */
+        --yuki: #dbe5e8; /* snow: section 3 stage */
+        --paper: #eef3f5; /* text on dark */
+        --sumi: #132033; /* text on snow */
+        --mincho: "Shippori Mincho", "Hiragino Mincho ProN", serif;
+        --label: "Zen Kaku Gothic New", "Hiragino Sans", sans-serif;
+        --wide: "Dela Gothic One", "Hiragino Sans", sans-serif;
+        --u: min(100vw/1440, 100vh/900);
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      html {
+        background: var(--ai);
+      }
+      body {
+        color: var(--paper);
+        font-family: var(--label);
+        font-weight: 500;
+        overflow-x: clip;
+        -webkit-font-smoothing: antialiased;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      a:focus-visible,
+      button:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 5px;
+        border-radius: 3px;
+      }
+      canvas {
+        display: block;
+      }
+      .lbl {
+        font-weight: 700;
+        letter-spacing: 0.04em;
+      }
+      .slat {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+      }
+      .tate {
+        writing-mode: vertical-rl;
+        font-family: var(--mincho);
+        font-weight: 600;
+        letter-spacing: 0.16em;
+        white-space: nowrap;
+      }
 
-/* 1 hero */
-.area{position:relative;height:400vh;background:var(--shu)}
-.hero{position:sticky;top:0;height:100vh;overflow:hidden;z-index:1;background:var(--ai);will-change:transform,clip-path}
-#path{position:absolute;inset:0;width:100%;height:100%}
-.over{position:absolute;inset:0}
-.over::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgba(9,17,31,.9) 0%,rgba(9,17,31,.55) 24%,transparent 50%),linear-gradient(to bottom,rgba(9,17,31,.82),transparent 22%)}
-.far{position:absolute;left:0;top:200vh;width:100%;height:200vh;z-index:0}
-.near{position:absolute;left:0;top:240vh;width:100%;height:160vh;z-index:2;pointer-events:none}
-nav{position:absolute;top:calc(26*var(--u));left:calc(36*var(--u));right:calc(36*var(--u));height:max(40px,44*var(--u));display:grid;grid-template-columns:1fr auto 1fr;align-items:center;font-size:max(13px,15*var(--u))}
-nav>div{display:flex;align-items:center;gap:calc(34*var(--u))}
-nav>div:last-child{justify-content:flex-end}
-nav a{padding:6px 0}
-.logo{font-family:var(--wide);font-size:max(17px,26*var(--u));letter-spacing:.03em}
-.pill{display:inline-block;padding:max(8px,9*var(--u)) max(16px,24*var(--u))!important;border-radius:99px;background:var(--paper);color:var(--ai)}
-.kind{position:absolute;left:calc(52*var(--u));top:calc(132*var(--u));font-size:max(15px,24*var(--u));line-height:1.35}
-.hero .tate{position:absolute;right:calc(52*var(--u));top:calc(132*var(--u));font-size:max(14px,22*var(--u))}
-.mark{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(168*var(--u));width:calc(1180*var(--u));height:calc(190*var(--u));filter:drop-shadow(0 4px 18px rgba(6,12,24,.6))}
-.mark canvas{width:100%;height:100%}
-.hanko{position:absolute;right:calc(130*var(--u));bottom:calc(372*var(--u));width:calc(116*var(--u));height:calc(116*var(--u));display:grid;place-items:center;align-content:center;gap:calc(4*var(--u));background:var(--shu);border-radius:calc(9*var(--u));box-shadow:inset 0 0 0 calc(5*var(--u)) var(--shu),inset 0 0 0 calc(7*var(--u)) var(--paper);text-align:center;font-size:max(11px,12*var(--u));line-height:1.2}
-.hanko b{font:400 calc(35*var(--u))/1 var(--wide)}
-.info{position:absolute;left:calc(130*var(--u));right:calc(130*var(--u));bottom:calc(50*var(--u));display:grid;grid-template-columns:repeat(3,1fr)}
-.info div{text-align:center;padding:calc(6*var(--u)) 0;font-size:max(12px,16*var(--u));line-height:1.5}
-.info div+div{border-left:1px solid rgba(238,243,245,.55)}
-.info span{display:block;font-weight:500;font-size:max(11px,13.5*var(--u));letter-spacing:.02em}
+      /* 1 hero */
+      .area {
+        position: relative;
+        height: 400vh;
+        background: var(--shu);
+      }
+      .hero {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        overflow: hidden;
+        z-index: 1;
+        background: var(--ai) url("js/images/path.webp") center / cover;
+        will-change: transform, clip-path;
+      }
+      #path {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+      }
+      .over {
+        position: absolute;
+        inset: 0;
+      }
+      .over::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background:
+          linear-gradient(
+            to top,
+            rgba(9, 17, 31, 0.9) 0%,
+            rgba(9, 17, 31, 0.55) 24%,
+            transparent 50%
+          ),
+          linear-gradient(to bottom, rgba(9, 17, 31, 0.82), transparent 22%);
+      }
+      .far {
+        position: absolute;
+        left: 0;
+        top: 200vh;
+        width: 100%;
+        height: 200vh;
+        z-index: 0;
+      }
+      .near {
+        position: absolute;
+        left: 0;
+        top: 240vh;
+        width: 100%;
+        height: 160vh;
+        z-index: 2;
+        pointer-events: none;
+      }
+      nav {
+        position: absolute;
+        top: calc(26 * var(--u));
+        left: calc(36 * var(--u));
+        right: calc(36 * var(--u));
+        height: max(40px, 44 * var(--u));
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        font-size: max(13px, 15 * var(--u));
+      }
+      nav > div {
+        display: flex;
+        align-items: center;
+        gap: calc(34 * var(--u));
+      }
+      nav > div:last-child {
+        justify-content: flex-end;
+      }
+      nav a {
+        padding: 6px 0;
+      }
+      .logo {
+        font-family: var(--wide);
+        font-size: max(17px, 26 * var(--u));
+        letter-spacing: 0.03em;
+      }
+      .pill {
+        display: inline-block;
+        padding: max(8px, 9 * var(--u)) max(16px, 24 * var(--u)) !important;
+        border-radius: 99px;
+        background: var(--paper);
+        color: var(--ai);
+      }
+      .kind {
+        position: absolute;
+        left: calc(52 * var(--u));
+        top: calc(132 * var(--u));
+        font-size: max(15px, 24 * var(--u));
+        line-height: 1.35;
+      }
+      .hero .tate {
+        position: absolute;
+        right: calc(52 * var(--u));
+        top: calc(132 * var(--u));
+        font-size: max(14px, 22 * var(--u));
+      }
+      .mark {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: calc(168 * var(--u));
+        width: calc(1180 * var(--u));
+        height: calc(190 * var(--u));
+        filter: drop-shadow(0 4px 18px rgba(6, 12, 24, 0.6));
+      }
+      .mark canvas {
+        width: 100%;
+        height: 100%;
+      }
+      .hanko {
+        position: absolute;
+        right: calc(130 * var(--u));
+        bottom: calc(372 * var(--u));
+        width: calc(116 * var(--u));
+        height: calc(116 * var(--u));
+        display: grid;
+        place-items: center;
+        align-content: center;
+        gap: calc(4 * var(--u));
+        background: var(--shu);
+        border-radius: calc(9 * var(--u));
+        box-shadow:
+          inset 0 0 0 calc(5 * var(--u)) var(--shu),
+          inset 0 0 0 calc(7 * var(--u)) var(--paper);
+        text-align: center;
+        font-size: max(11px, 12 * var(--u));
+        line-height: 1.2;
+      }
+      .hanko b {
+        font: 400 calc(35 * var(--u))/1 var(--wide);
+      }
+      .info {
+        position: absolute;
+        left: calc(130 * var(--u));
+        right: calc(130 * var(--u));
+        bottom: calc(50 * var(--u));
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .info div {
+        text-align: center;
+        padding: calc(6 * var(--u)) 0;
+        font-size: max(12px, 16 * var(--u));
+        line-height: 1.5;
+      }
+      .info div + div {
+        border-left: 1px solid rgba(238, 243, 245, 0.55);
+      }
+      .info span {
+        display: block;
+        font-weight: 500;
+        font-size: max(11px, 13.5 * var(--u));
+        letter-spacing: 0.02em;
+      }
 
-/* sound */
-#snd{position:fixed;left:calc(18*var(--u));bottom:calc(20*var(--u));z-index:9;width:44px;height:44px;border:0;background:none;color:var(--paper);display:flex;gap:3px;align-items:center;justify-content:center;cursor:pointer;transition:color .4s}
-#snd.ink{color:var(--sumi)}
-#snd i{width:2px;height:18px;background:currentColor;transform:scaleY(.34)}
-#snd.on i{animation:eq 1s ease-in-out infinite alternate}
-#snd i:nth-child(1){animation-delay:-.3s!important}#snd i:nth-child(2){animation-delay:-.6s!important}#snd i:nth-child(3){animation-delay:-.15s!important}#snd i:nth-child(4){animation-delay:-.45s!important}
-@media (prefers-reduced-motion:reduce){.area{height:260vh}.hero{position:relative}.far{top:100vh;height:160vh}.near{top:100vh}#snd.on i{animation:none!important;transform:scaleY(.7)}}
-@keyframes eq{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
+      /* sound */
+      #snd {
+        position: fixed;
+        left: calc(18 * var(--u));
+        bottom: calc(20 * var(--u));
+        z-index: 9;
+        width: 44px;
+        height: 44px;
+        border: 0;
+        background: none;
+        color: var(--paper);
+        display: flex;
+        gap: 3px;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: color 0.4s;
+      }
+      #snd.ink {
+        color: var(--sumi);
+      }
+      #snd i {
+        width: 2px;
+        height: 18px;
+        background: currentColor;
+        transform: scaleY(0.34);
+      }
+      #snd.on i {
+        animation: eq 1s ease-in-out infinite alternate;
+      }
+      #snd i:nth-child(1) {
+        animation-delay: -0.3s !important;
+      }
+      #snd i:nth-child(2) {
+        animation-delay: -0.6s !important;
+      }
+      #snd i:nth-child(3) {
+        animation-delay: -0.15s !important;
+      }
+      #snd i:nth-child(4) {
+        animation-delay: -0.45s !important;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .area {
+          height: 260vh;
+        }
+        .hero {
+          position: relative;
+        }
+        .far {
+          top: 100vh;
+          height: 160vh;
+        }
+        .near {
+          top: 100vh;
+        }
+        #snd.on i {
+          animation: none !important;
+          transform: scaleY(0.7);
+        }
+      }
+      @keyframes eq {
+        from {
+          transform: scaleY(0.25);
+        }
+        to {
+          transform: scaleY(1);
+        }
+      }
 
-/* 2 prologue */
-#prologue{position:relative;height:118vh;background:var(--ai);z-index:3;overflow:hidden}
-.quote{position:absolute;right:calc(64*var(--u));top:calc(112*var(--u));width:calc(620*var(--u));font:600 calc(46*var(--u))/1.16 var(--mincho);letter-spacing:-.01em;text-wrap:pretty}
-#prologue .tate{position:absolute;right:calc(728*var(--u));top:calc(120*var(--u));font-size:calc(21*var(--u));line-height:2}
-#proC{-webkit-mask-image:linear-gradient(#000 84%,transparent 99%);mask-image:linear-gradient(#000 84%,transparent 99%)}
-.band{position:relative;height:26vh;background:var(--ai);z-index:3;margin-top:-1px}
+      /* 2 prologue */
+      #prologue {
+        position: relative;
+        height: 118vh;
+        background: var(--ai);
+        z-index: 3;
+        overflow: hidden;
+      }
+      .quote {
+        position: absolute;
+        right: calc(64 * var(--u));
+        top: calc(112 * var(--u));
+        width: calc(620 * var(--u));
+        font: 600 calc(46 * var(--u))/1.16 var(--mincho);
+        letter-spacing: -0.01em;
+        text-wrap: pretty;
+      }
+      #prologue .tate {
+        position: absolute;
+        right: calc(728 * var(--u));
+        top: calc(120 * var(--u));
+        font-size: calc(21 * var(--u));
+        line-height: 2;
+      }
+      #proC {
+        -webkit-mask-image: linear-gradient(#000 84%, transparent 99%);
+        mask-image: linear-gradient(#000 84%, transparent 99%);
+      }
+      .band {
+        position: relative;
+        height: 26vh;
+        background: var(--ai);
+        z-index: 3;
+        margin-top: -1px;
+      }
 
-/* 3 house */
-#house{position:relative;height:300vh;background:var(--yuki);color:var(--sumi);z-index:3}
-.pin{position:sticky;top:0;height:100vh;overflow:hidden}
-.frame{position:absolute;left:50%;top:50%;width:calc(1440*var(--u));height:calc(790*var(--u));transform:translate(-50%,-50%)}
-.ttl{position:absolute;left:calc(96*var(--u));top:calc(372*var(--u));transform-origin:40% 60%}
-.ttl p{font-size:max(13px,16*var(--u));margin-left:calc(6*var(--u))}
-h2{font:600 calc(88*var(--u))/1 var(--mincho);letter-spacing:-.03em;margin-top:calc(16*var(--u));white-space:nowrap}
-h2 span{display:block}h2 span+span{margin-left:calc(96*var(--u))}
-.card{position:absolute;overflow:hidden;border-radius:2px;box-shadow:0 calc(12*var(--u)) calc(34*var(--u)) rgba(19,32,51,.28);color:var(--paper)}
-.card svg{position:absolute;inset:0;width:100%;height:100%}
-.card figcaption{position:absolute;left:0;right:0;bottom:0;padding:calc(34*var(--u)) calc(18*var(--u)) calc(13*var(--u));display:flex;gap:.7em;align-items:baseline;font-size:max(12px,15*var(--u));background:linear-gradient(to top,rgba(9,17,31,.8),transparent)}
-.card figcaption span{font-family:var(--mincho)}
-.c1{left:calc(640*var(--u));top:calc(66*var(--u));width:calc(420*var(--u));height:calc(284*var(--u));z-index:3}
-.c2{left:calc(1040*var(--u));top:calc(132*var(--u));width:calc(300*var(--u));height:calc(206*var(--u));z-index:2}
-@media (min-width:992px){.c2 figcaption{padding-left:calc(38*var(--u))}}
-.c3{left:calc(930*var(--u));top:calc(372*var(--u));width:calc(430*var(--u));height:calc(236*var(--u));z-index:2}
+      /* 3 house */
+      #house {
+        position: relative;
+        height: 300vh;
+        background: var(--yuki);
+        color: var(--sumi);
+        z-index: 3;
+      }
+      .pin {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        overflow: hidden;
+      }
+      .frame {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: calc(1440 * var(--u));
+        height: calc(790 * var(--u));
+        transform: translate(-50%, -50%);
+      }
+      .ttl {
+        position: absolute;
+        left: calc(96 * var(--u));
+        top: calc(372 * var(--u));
+        transform-origin: 40% 60%;
+      }
+      .ttl p {
+        font-size: max(13px, 16 * var(--u));
+        margin-left: calc(6 * var(--u));
+      }
+      h2 {
+        font: 600 calc(88 * var(--u))/1 var(--mincho);
+        letter-spacing: -0.03em;
+        margin-top: calc(16 * var(--u));
+        white-space: nowrap;
+      }
+      h2 span {
+        display: block;
+      }
+      h2 span + span {
+        margin-left: calc(96 * var(--u));
+      }
+      .card {
+        position: absolute;
+        overflow: hidden;
+        border-radius: 2px;
+        box-shadow: 0 calc(12 * var(--u)) calc(34 * var(--u))
+          rgba(19, 32, 51, 0.28);
+        color: var(--paper);
+      }
+      .card img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .card figcaption {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        padding: calc(34 * var(--u)) calc(18 * var(--u)) calc(13 * var(--u));
+        display: flex;
+        gap: 0.7em;
+        align-items: baseline;
+        font-size: max(12px, 15 * var(--u));
+        background: linear-gradient(to top, rgba(9, 17, 31, 0.8), transparent);
+      }
+      .card figcaption span {
+        font-family: var(--mincho);
+      }
+      .c1 {
+        left: calc(640 * var(--u));
+        top: calc(66 * var(--u));
+        width: calc(420 * var(--u));
+        height: calc(284 * var(--u));
+        z-index: 3;
+      }
+      .c2 {
+        left: calc(1040 * var(--u));
+        top: calc(132 * var(--u));
+        width: calc(300 * var(--u));
+        height: calc(206 * var(--u));
+        z-index: 2;
+      }
+      @media (min-width: 992px) {
+        .c2 figcaption {
+          padding-left: calc(38 * var(--u));
+        }
+      }
+      .c3 {
+        left: calc(930 * var(--u));
+        top: calc(372 * var(--u));
+        width: calc(430 * var(--u));
+        height: calc(236 * var(--u));
+        z-index: 2;
+      }
 
-@media (max-width:991px){
-  :root{--u:calc(100vw/390)}
-  nav{left:16px;right:16px;top:14px}
-  nav .x{display:none}
-  nav{grid-template-columns:1fr auto}
-  .logo{text-align:left}
-  nav>div:first-child{order:2}
-  .kind{left:16px;top:calc(80*var(--u))}
-  .hero .tate{right:18px;top:calc(80*var(--u))}
-  .mark{width:calc(358*var(--u));height:calc(66*var(--u));bottom:calc(112*var(--u))}
-  .hanko{width:calc(84*var(--u));height:calc(84*var(--u));right:16px;bottom:calc(196*var(--u));border-radius:7px;box-shadow:inset 0 0 0 3px var(--shu),inset 0 0 0 4px var(--paper)}
-  .hanko b{font-size:calc(26*var(--u))}
-  .info{left:8px;right:8px;bottom:42px}
-  .info div{font-size:12px;padding:2px 5px;line-height:1.35}
-  .info span{margin-top:3px}
-  #snd{left:auto;right:6px;bottom:0}
-  #prologue{height:auto;min-height:100vh;padding:calc(72*var(--u)) 20px calc(400*var(--u))}
-  .quote{position:relative;right:auto;top:auto;width:auto;font-size:calc(28*var(--u));margin-right:calc(54*var(--u))}
-  #prologue .tate{right:16px;top:calc(74*var(--u));font-size:calc(15*var(--u));line-height:1.6}
-  .band{height:16vh}
-  #house{height:auto}
-  .pin{position:relative;height:auto;padding:calc(130*var(--u)) 16px calc(150*var(--u))}
-  .frame{position:relative;left:auto;top:auto;width:auto;height:auto;transform:none}
-  .ttl{position:relative;left:auto;top:auto;margin-bottom:calc(36*var(--u))}
-  h2{font-size:calc(43*var(--u));margin-top:8px}h2 span+span{margin-left:calc(24*var(--u))}
-  .card{position:relative;left:auto;top:auto;width:100%;height:auto;aspect-ratio:3/2;margin-bottom:18px}
-  .c2{width:78%;margin-left:auto}
-  .card figcaption{padding:40px 16px 12px;font-size:14px}
-}
-@media (max-width:991px) and (orientation:landscape){
-  :root{--u:calc(100vh/390)}
-  .mark{left:16px;transform:none;width:calc(330*var(--u));height:calc(52*var(--u));bottom:calc(100*var(--u))}
-  .kind{top:calc(66*var(--u))}
-  .hero .tate{display:none}
-  .hanko{bottom:auto;top:calc(70*var(--u))}
-  #prologue{padding-bottom:calc(300*var(--u))}
-}
-</style>
-</head>
-<body id="top">
+      @media (max-width: 991px) {
+        :root {
+          --u: calc(100vw/390);
+        }
+        nav {
+          left: 16px;
+          right: 16px;
+          top: 14px;
+        }
+        nav .x {
+          display: none;
+        }
+        nav {
+          grid-template-columns: 1fr auto;
+        }
+        .logo {
+          text-align: left;
+        }
+        nav > div:first-child {
+          order: 2;
+        }
+        .kind {
+          left: 16px;
+          top: calc(80 * var(--u));
+        }
+        .hero .tate {
+          right: 18px;
+          top: calc(80 * var(--u));
+        }
+        .mark {
+          width: calc(358 * var(--u));
+          height: calc(66 * var(--u));
+          bottom: calc(112 * var(--u));
+        }
+        .hanko {
+          width: calc(84 * var(--u));
+          height: calc(84 * var(--u));
+          right: 16px;
+          bottom: calc(196 * var(--u));
+          border-radius: 7px;
+          box-shadow:
+            inset 0 0 0 3px var(--shu),
+            inset 0 0 0 4px var(--paper);
+        }
+        .hanko b {
+          font-size: calc(26 * var(--u));
+        }
+        .info {
+          left: 8px;
+          right: 8px;
+          bottom: 42px;
+        }
+        .info div {
+          font-size: 12px;
+          padding: 2px 5px;
+          line-height: 1.35;
+        }
+        .info span {
+          margin-top: 3px;
+        }
+        #snd {
+          left: auto;
+          right: 6px;
+          bottom: 0;
+        }
+        #prologue {
+          height: auto;
+          min-height: 100vh;
+          padding: calc(72 * var(--u)) 20px calc(400 * var(--u));
+        }
+        .quote {
+          position: relative;
+          right: auto;
+          top: auto;
+          width: auto;
+          font-size: calc(28 * var(--u));
+          margin-right: calc(54 * var(--u));
+        }
+        #prologue .tate {
+          right: 16px;
+          top: calc(74 * var(--u));
+          font-size: calc(15 * var(--u));
+          line-height: 1.6;
+        }
+        .band {
+          height: 16vh;
+        }
+        #house {
+          height: auto;
+        }
+        .pin {
+          position: relative;
+          height: auto;
+          padding: calc(130 * var(--u)) 16px calc(150 * var(--u));
+        }
+        .frame {
+          position: relative;
+          left: auto;
+          top: auto;
+          width: auto;
+          height: auto;
+          transform: none;
+        }
+        .ttl {
+          position: relative;
+          left: auto;
+          top: auto;
+          margin-bottom: calc(36 * var(--u));
+        }
+        h2 {
+          font-size: calc(43 * var(--u));
+          margin-top: 8px;
+        }
+        h2 span + span {
+          margin-left: calc(24 * var(--u));
+        }
+        .card {
+          position: relative;
+          left: auto;
+          top: auto;
+          width: 100%;
+          height: auto;
+          aspect-ratio: 3/2;
+          margin-bottom: 18px;
+        }
+        .c2 {
+          width: 78%;
+          margin-left: auto;
+        }
+        .card figcaption {
+          padding: 40px 16px 12px;
+          font-size: 14px;
+        }
+      }
+      @media (max-width: 991px) and (orientation: landscape) {
+        :root {
+          --u: calc(100vh/390);
+        }
+        .mark {
+          left: 16px;
+          transform: none;
+          width: calc(330 * var(--u));
+          height: calc(52 * var(--u));
+          bottom: calc(100 * var(--u));
+        }
+        .kind {
+          top: calc(66 * var(--u));
+        }
+        .hero .tate {
+          display: none;
+        }
+        .hanko {
+          bottom: auto;
+          top: calc(70 * var(--u));
+        }
+        #prologue {
+          padding-bottom: calc(300 * var(--u));
+        }
+      }
+    </style>
+  </head>
+  <body id="top">
+    <main>
+      <section class="area" aria-label="Yamakage">
+        <div class="far"><canvas class="slat" id="farC"></canvas></div>
+        <div class="hero">
+          <canvas
+            id="path"
+            role="img"
+            aria-label="A wet stone path through snow and vermilion torii gates, leading to a lit mountain inn at dusk"
+          ></canvas>
+          <div class="over">
+            <nav class="lbl" aria-label="Main">
+              <div class="x">
+                <a href="#prologue">Story</a><a href="#house">The house</a>
+              </div>
+              <a class="logo" href="#top">YAMAKAGE</a>
+              <div>
+                <a class="pill" data-mag href="mailto:hello@yamakage.example"
+                  >Enquire</a
+                >
+              </div>
+            </nav>
+            <p class="kind lbl">Ryokan investment</p>
+            <p class="tate" lang="ja">雪の鳥居、その先の宿</p>
+            <h1 class="mark" aria-label="Yamakage">
+              <canvas id="markC"></canvas>
+            </h1>
+            <a class="hanko lbl" data-mag href="#prologue"
+              ><b lang="ja">山影</b>Invest</a
+            >
+            <div class="info lbl">
+              <div>Private ryokan<span>Foot of Mt. Fuji</span></div>
+              <div>Long-term value<span>Stays in every season</span></div>
+              <div>Limited ownership<span>A small circle</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="near"><canvas class="slat" id="nearC"></canvas></div>
+      </section>
 
-<main>
-<section class="area" aria-label="Yamakage">
-  <div class="far"><canvas class="slat" id="farC"></canvas></div>
-  <div class="hero">
-    <canvas id="path" role="img" aria-label="A snow-covered path climbing through vermilion torii gates toward a lit mountain inn at dusk"></canvas>
-    <div class="over">
-      <nav class="lbl" aria-label="Main">
-        <div class="x"><a href="#prologue">Story</a><a href="#house">The house</a></div>
-        <a class="logo" href="#top">YAMAKAGE</a>
-        <div><a class="pill" data-mag href="mailto:hello@yamakage.example">Enquire</a></div>
-      </nav>
-      <p class="kind lbl">Ryokan investment</p>
-      <p class="tate" lang="ja">雪の鳥居、その先の宿</p>
-      <h1 class="mark" aria-label="Yamakage"><canvas id="markC"></canvas></h1>
-      <a class="hanko lbl" data-mag href="#prologue"><b lang="ja">山影</b>Invest</a>
-      <div class="info lbl">
-        <div>Private ryokan<span>Foot of Mt. Fuji</span></div>
-        <div>Long-term value<span>Stays in every season</span></div>
-        <div>Limited ownership<span>A small circle</span></div>
+      <section id="prologue" aria-label="Story">
+        <canvas class="slat" id="proC"></canvas>
+        <p class="tate" lang="ja">山の影が湯に落ちるころ、<br />灯をひとつ。</p>
+        <p class="quote">
+          Where the gates climb into cedar snow and the bath steams under the
+          moon, Yamakage keeps one lamp lit for those who take the long way up.
+        </p>
+      </section>
+      <div class="band" aria-hidden="true">
+        <canvas class="slat" id="bandC"></canvas>
       </div>
-    </div>
-  </div>
-  <div class="near"><canvas class="slat" id="nearC"></canvas></div>
-</section>
 
-<section id="prologue" aria-label="Story">
-  <canvas class="slat" id="proC"></canvas>
-  <p class="tate" lang="ja">山の影が湯に落ちるころ、<br>灯をひとつ。</p>
-  <p class="quote">Where the gates climb into cedar snow and the bath steams under the moon, Yamakage keeps one lamp lit for those who take the long way up.</p>
-</section>
-<div class="band" aria-hidden="true"><canvas class="slat" id="bandC"></canvas></div>
+      <section id="house" aria-label="The house">
+        <div class="pin">
+          <canvas class="slat" id="houseC"></canvas>
+          <div class="frame">
+            <div class="ttl">
+              <p class="lbl">The house</p>
+              <h2><span>Three rooms,</span><span>one mountain</span></h2>
+            </div>
 
-<section id="house" aria-label="The house">
-  <div class="pin">
-    <canvas class="slat" id="houseC"></canvas>
-    <div class="frame">
-      <div class="ttl"><p class="lbl">The house</p><h2><span>Three rooms,</span><span>one mountain</span></h2></div>
+            <figure class="card c1">
+              <img
+                src="js/images/room.webp"
+                alt="Tatami guest room at dusk with a round window framing Mt. Fuji"
+                width="1536"
+                height="1024"
+              />
+              <figcaption class="lbl">
+                <span lang="ja">客室</span>Tatami suite
+              </figcaption>
+            </figure>
 
-      <figure class="card c1">
-        <svg viewBox="0 0 420 284" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Tatami guest room with a round window onto Mt. Fuji">
-          <defs>
-            <linearGradient id="w1" x2="1" y2="1"><stop stop-color="#2b3a4b"/><stop offset="1" stop-color="#4a4a4c"/></linearGradient>
-            <linearGradient id="s1" x2="0" y2="1"><stop stop-color="#27486f"/><stop offset=".6" stop-color="#d98d7c"/><stop offset="1" stop-color="#f1cfa8"/></linearGradient>
-            <linearGradient id="t1" x2="0" y2="1"><stop stop-color="#5f6446"/><stop offset="1" stop-color="#a39a63"/></linearGradient>
-            <radialGradient id="g1"><stop stop-color="#ffd58a" stop-opacity=".85"/><stop offset="1" stop-color="#ffb45a" stop-opacity="0"/></radialGradient>
-            <clipPath id="r1"><circle cx="236" cy="102" r="70"/></clipPath>
-          </defs>
-          <rect width="420" height="284" fill="url(#w1)"/>
-          <path d="M0 0H420V16H0z" fill="#1a1c22"/>
-          <g clip-path="url(#r1)"><rect x="160" y="30" width="150" height="146" fill="url(#s1)"/>
-            <path d="M150 156Q206 134 226 86L232 84 240 87 247 84Q266 134 322 156V180H150z" fill="#35567c"/>
-            <path d="M226 86L232 84 240 87 247 84Q252 100 260 114L250 108 244 117 237 107 229 118 222 108 213 115Q221 100 226 86z" fill="#f2f6f7"/>
-            <path d="M150 158Q200 142 240 152T322 146V180H150z" fill="#16273c"/>
-            <path d="M312 40Q280 52 262 50T226 64" stroke="#231b1d" stroke-width="3.5" fill="none"/>
-            <g fill="#d63d24"><circle cx="284" cy="54" r="8"/><circle cx="271" cy="46" r="7"/><circle cx="258" cy="57" r="7"/><circle cx="298" cy="60" r="9"/><circle cx="243" cy="56" r="5"/><circle cx="292" cy="42" r="8"/><circle cx="230" cy="66" r="4"/></g>
-          </g>
-          <circle cx="236" cy="102" r="71" fill="none" stroke="#17130f" stroke-width="6"/>
-          <path d="M0 16L104 30V188L0 232z" fill="#e8dcc0"/>
-          <path d="M0 16L104 30V188L0 232M26 20V221M52 23V210M78 26V199M0 68L104 68M0 122L104 107M0 176L104 147" stroke="#2a211a" stroke-width="3" fill="none"/>
-          <path d="M104 30V188" stroke="#17130f" stroke-width="7"/>
-          <path d="M104 188H420V284H0V232z" fill="url(#t1)"/>
-          <path d="M104 188L0 232M196 188L132 284M292 188L322 284M388 188L506 284M56 208H452M0 246H470" stroke="#26301f" stroke-width="3.5" fill="none"/>
-          <path d="M104 188H420" stroke="#17130f" stroke-width="5"/>
-          <circle cx="368" cy="166" r="92" fill="url(#g1)"/>
-          <path d="M350 126h36v64h-36z" fill="#ffe3ab"/><path d="M350 126h36v64h-36zM368 126v64M350 147h36M350 169h36" stroke="#2a1a12" stroke-width="2.5" fill="none"/>
-          <path d="M160 214H292L308 230H146z" fill="#5a2a1c"/><path d="M146 230H308V236H146zM158 236h8v18h-8zM288 236h8v18h-8z" fill="#2c1510"/>
-          <path d="M212 204q0-10 14-10t14 10v8q0 7-14 7t-14-7z" fill="#1b2532"/><path d="M216 196q10-17 20 0M240 205l9-6" stroke="#1b2532" stroke-width="2.5" fill="none"/>
-          <path d="M256 211h13l-2 10h-9z" fill="#dfe8ea"/><ellipse cx="116" cy="256" rx="38" ry="10" fill="#284a72"/><ellipse cx="116" cy="252" rx="38" ry="10" fill="#3b6595"/>
-        </svg>
-        <figcaption class="lbl"><span lang="ja">客室</span>Tatami suite</figcaption>
-      </figure>
+            <figure class="card c2">
+              <img
+                src="js/images/bath.webp"
+                alt="Steaming open-air hot-spring bath among snowy rocks, with a lit stone lantern and a full moon"
+                width="1536"
+                height="1024"
+              />
+              <figcaption class="lbl">
+                <span lang="ja">露天風呂</span>Open-air bath
+              </figcaption>
+            </figure>
 
-      <figure class="card c2">
-        <svg viewBox="0 0 300 206" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Open-air hot-spring bath in the snow under a full moon">
-          <defs>
-            <linearGradient id="s2" x2="0" y2="1"><stop stop-color="#0b1730"/><stop offset="1" stop-color="#3f6389"/></linearGradient>
-            <linearGradient id="p2" x2="0" y2="1"><stop stop-color="#6fa3a8"/><stop offset="1" stop-color="#1c4358"/></linearGradient>
-            <linearGradient id="m2" x2="0" y2="1"><stop stop-color="#eaf4f6" stop-opacity="0"/><stop offset="1" stop-color="#eaf4f6" stop-opacity=".6"/></linearGradient>
-            <filter id="b2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7"/></filter>
-          </defs>
-          <rect width="300" height="206" fill="url(#s2)"/><circle cx="206" cy="42" r="20" fill="#f7f1dc"/>
-          <path d="M0 104Q50 62 92 82T190 74 300 92V130H0z" fill="#27486b"/>
-          <g fill="#0f2136"><path d="M22 28L44 112H0zM62 44L82 112H42zM262 30L290 112H236zM296 50L316 112H274zM106 66L120 112H92z"/></g>
-          <g fill="#dfeaf0"><path d="M22 28L30 58 22 53 14 59zM62 44L69 68 62 64 55 69zM262 30L272 62 262 56 252 63z"/></g>
-          <path d="M0 108Q80 96 150 104T300 102V140H0z" fill="#cfdee8"/>
-          <ellipse cx="158" cy="164" rx="146" ry="50" fill="url(#p2)"/>
-          <path d="M190 134h32M184 142h44M194 150h24M188 158h34" stroke="#f7f1dc" stroke-width="2.5" opacity=".75"/>
-          <g fill="#1d2836"><ellipse cx="30" cy="140" rx="34" ry="22"/><ellipse cx="80" cy="121" rx="24" ry="13"/><ellipse cx="274" cy="134" rx="34" ry="22"/><ellipse cx="228" cy="117" rx="22" ry="10"/><ellipse cx="14" cy="184" rx="38" ry="26"/><ellipse cx="292" cy="186" rx="34" ry="28"/></g>
-          <g fill="#eef5f8"><path d="M-2 134Q30 106 62 134 30 124-2 134zM58 117Q80 100 102 117 80 111 58 117zM242 128Q274 100 306 128 274 118 242 128zM208 114Q228 100 248 114 228 109 208 114zM-22 176Q14 144 50 176 14 164-22 176z"/></g>
-          <g transform="translate(130 74)"><circle cx="0" cy="12" r="26" fill="#ffc267" opacity=".5" filter="url(#b2)"/><path d="M-15 2Q0-14 15 2z" fill="#eef5f8"/><path d="M-15 2h30l-5 4h-20zM-9 18H9V22H-9zM-4 22H4V36H-4zM-9 36H9v5H-9z" fill="#536172"/><path d="M-7 6H7V18H-7z" fill="#ffd58a"/></g>
-          <g filter="url(#b2)" fill="url(#m2)"><ellipse cx="100" cy="124" rx="24" ry="44"/><ellipse cx="164" cy="112" rx="20" ry="46"/><ellipse cx="214" cy="130" rx="24" ry="36"/></g>
-          <g fill="#fff"><circle cx="40" cy="20" r="1.4"/><circle cx="90" cy="36" r="1.8"/><circle cx="142" cy="22" r="1.3"/><circle cx="170" cy="62" r="1.7"/><circle cx="244" cy="22" r="1.5"/><circle cx="282" cy="48" r="1.5"/><circle cx="114" cy="54" r="1.2"/><circle cx="230" cy="80" r="1.4"/><circle cx="62" cy="80" r="1.5"/></g>
-        </svg>
-        <figcaption class="lbl"><span lang="ja">露天風呂</span>Open-air bath</figcaption>
-      </figure>
+            <figure class="card c3">
+              <img
+                src="js/images/hearth.webp"
+                alt="Iron kettle hanging over glowing embers in a sunken irori hearth, with snowy cedars outside"
+                width="1536"
+                height="1024"
+              />
+              <figcaption class="lbl">
+                <span lang="ja">囲炉裏</span>Hearth lounge
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+    </main>
 
-      <figure class="card c3">
-        <svg viewBox="0 0 430 236" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Sunken irori hearth with an iron kettle over glowing embers">
-          <defs>
-            <linearGradient id="w3" x2="0" y2="1"><stop stop-color="#140f10"/><stop offset="1" stop-color="#40231b"/></linearGradient>
-            <linearGradient id="f3" x2="0" y2="1"><stop stop-color="#5b2f1e"/><stop offset="1" stop-color="#24130f"/></linearGradient>
-            <linearGradient id="n3" x2="0" y2="1"><stop stop-color="#24466e"/><stop offset="1" stop-color="#8fb0c8"/></linearGradient>
-            <radialGradient id="g3"><stop stop-color="#ff9a3d" stop-opacity=".85"/><stop offset="1" stop-color="#e2502a" stop-opacity="0"/></radialGradient>
-          </defs>
-          <rect width="430" height="236" fill="url(#w3)"/>
-          <g><path d="M34 34H172V122H34zM258 34H396V122H258z" fill="url(#n3)"/>
-          <path d="M34 122V104Q70 86 104 100T172 94V122zM258 122V96Q300 104 330 90T396 102V122z" fill="#e6eff3"/>
-          <path d="M64 100L80 56 96 100zM118 102L130 70 142 102zM290 100L308 52 326 100zM352 98L364 68 376 98z" fill="#142840"/></g>
-          <path d="M34 34V122M51 34V122M68 34V122M85 34V122M102 34V122M119 34V122M136 34V122M153 34V122M172 34V122M258 34V122M275 34V122M292 34V122M309 34V122M326 34V122M343 34V122M360 34V122M377 34V122M396 34V122" stroke="#170e0c" stroke-width="4.5"/>
-          <path d="M28 34H178M28 122H178M252 34H402M252 122H402M0 12H430" stroke="#170e0c" stroke-width="9"/>
-          <path d="M0 138H430V236H0z" fill="url(#f3)"/><path d="M0 154H430M0 174H430M0 200H430" stroke="#1c0e0b" stroke-width="1.5"/>
-          <circle cx="215" cy="166" r="150" fill="url(#g3)" opacity=".7"/>
-          <path d="M140 160H290L318 204H112z" fill="#190e0c"/><path d="M152 165H278L300 198H130z" fill="#8c8580"/>
-          <ellipse cx="215" cy="182" rx="46" ry="11" fill="#ff7a2e"/><ellipse cx="215" cy="181" rx="28" ry="6" fill="#ffd98c"/>
-          <path d="M176 188L208 177M254 188L222 177M196 192L216 176M236 192L214 176" stroke="#2b1511" stroke-width="6" stroke-linecap="round"/>
-          <path d="M215 0V114" stroke="#0c0808" stroke-width="5"/><path d="M190 74Q206 62 215 72T242 70Q234 84 215 82T190 74z" fill="#0c0808"/>
-          <path d="M194 134Q215 98 236 134" stroke="#0c0808" stroke-width="3.5" fill="none"/>
-          <path d="M186 146Q186 130 215 130T244 146Q246 168 215 168T186 146zM242 142L260 132 256 146z" fill="#11100f"/><path d="M194 162Q215 170 236 162" stroke="#ff8b3d" stroke-width="2.5" fill="none"/>
-          <g><ellipse cx="66" cy="196" rx="44" ry="13" fill="#152a46"/><ellipse cx="66" cy="191" rx="44" ry="13" fill="#2f5684"/><ellipse cx="364" cy="196" rx="44" ry="13" fill="#5e170d"/><ellipse cx="364" cy="191" rx="44" ry="13" fill="#c23a22"/></g>
-        </svg>
-        <figcaption class="lbl"><span lang="ja">囲炉裏</span>Hearth lounge</figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
-</main>
+    <button
+      id="snd"
+      type="button"
+      aria-label="Play ambient sound"
+      aria-pressed="false"
+    >
+      <i></i><i></i><i></i><i></i><i></i>
+    </button>
 
-<button id="snd" type="button" aria-label="Play ambient sound" aria-pressed="false"><i></i><i></i><i></i><i></i><i></i></button>
-
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/CustomEase.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.15/dist/lenis.min.js"></script>
-<script src="js/slat.js"></script>
-<script src="js/art.js"></script>
-<script src="js/path.js"></script>
-<script src="js/main.js"></script>
-</body>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/CustomEase.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.15/dist/lenis.min.js"></script>
+    <script src="js/slat.js"></script>
+    <script src="js/art.js"></script>
+    <script src="js/path.js"></script>
+    <script src="js/main.js"></script>
+  </body>
 </html>
